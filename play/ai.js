@@ -2,7 +2,7 @@
 {
 const $=s=>document.querySelector(s),KX=110/1672;
 const DS=[
-{ten:'Những cánh cổng',noi:'Quán Busy Tavern',chan:[312,838],nhin:[245,760],bg:'bg-1.jpg',st:1,mk:[['miles','Miles']],dich:[['Đại ca','boss','DaiCa','1'],['Đàn em','minion','DanEm','2']],ta:['jin']},
+{ten:'Những cánh cổng',noi:'Quán Busy Tavern',chan:[312,838],nhin:[245,760],bg:'bg-1.jpg',st:1,mk:[['miles','Miles']],dich:[['Đại ca','boss','DaiCa','1'],['Đàn em','minion','DanEm','1']],ta:['jin']},
 {ten:'Những kẻ theo đuôi',noi:'Tập đoàn Spider',chan:[617,630],nhin:[645,540],bg:'bg-2.jpg',st:2,mk:[['seki','Seki']],dich:[['Quạ','crow','Qua','×5']],ta:['jin','miles']},
 {ten:'Tiếng hú trong đêm',noi:'Đường vào chi nhánh L',chan:[548,556],nhin:[530,470],bg:'bg-3.jpg',st:3,mk:[['sieg','Sieg']],dich:[['Người Sói','wolf','NguoiSoi','1'],['Sói','wolf','Soi','+','Vào trận khi Người Sói dùng Gọi bầy.']],ta:['jin','seki','miles']},
 {ten:'Màu áo đỏ',noi:'Trước chi nhánh L',chan:[352,478],nhin:[290,390],bg:'bg-12.jpg',st:15,mk:[['phoenix','Phoenix']],dich:[['RB nam','rbnam','RBNam','×2'],['RB nữ','rbnu','RBNu','×2']],ta:['jin','sieg','seki','miles']},
