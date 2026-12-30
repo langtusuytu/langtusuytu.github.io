@@ -23,7 +23,7 @@ const bang=i=>[
 const cham=(p,b)=>lb.querySelector(`[data-p="${p}"]:not(.pill)`).classList.toggle('alert',b);
 function so_(){const p=lb.querySelectorAll('.pill');p[1].childNodes[1].nodeValue=so(vang);p[2].childNodes[1].nodeValue=so(ruby);p[0].querySelector('div').firstChild.nodeValue=bia+' ';p[0].querySelector('i').style.background=`linear-gradient(90deg,#ffa51f,#ffd86d ${bia}%,#533724 ${bia}%)`;cham(4,!thu);cham(7,!dd);cham(9,!dd||!do_.length);cham(13,!ban);$('.chat q').textContent=' '+tin.at(-1)+' '}
 let tu;function hien(html,t){if(phu.hidden)tu=document.activeElement;phu.innerHTML=`<div class="hop" role="dialog" aria-modal="true" aria-label="${t}"><button class="dong" aria-label="Đóng">×</button><h2>${t}</h2>${html}</div>`;phu.hidden=false;$('.dong').focus()}
-function bangMo(i){if(i===5){Caidat.mo(lb,{chat:!$('.chat').hidden,doiChat:b=>$('.chat').hidden=!b,nut:[{ten:'Thoát game',lam:()=>hien('<p>Trong game thật, nút này sẽ đóng game.</p>','Thoát game')}]});return}mo=i;hien(bang(i)+'<p>Bảng mẫu, số liệu giả.</p>',TEN[i]);so_()}
+function bangMo(i){if(i===5){Caidat.mo(lb,{...(document.body.classList.contains('kh')?{}:{chat:!$('.chat').hidden,doiChat:b=>$('.chat').hidden=!b}),nut:[{ten:'Thoát game',lam:()=>hien('<p>Trong game thật, nút này sẽ đóng game.</p>','Thoát game')}]});return}mo=i;hien(bang(i)+'<p>Bảng mẫu, số liệu giả.</p>',TEN[i]);so_()}
 function dong(){phu.hidden=true;mo=null;tu?.focus?.()}
 const lam={bia(){bia=100;ruby-=20},thu(){thu=true;vang+=1000},dd(){dd=true;ruby+=100},ban(){ban=true},quay(){ruby-=100;do_.push(['Norman','Norman','Norman','Miles','Jonas','Sieg'][Math.floor(6*Math.random())])}};
 lb.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
