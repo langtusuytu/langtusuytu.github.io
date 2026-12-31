@@ -528,7 +528,7 @@ st.addEventListener('pointerover',over);st.addEventListener('focusin',over);st.a
 globalThis.Doi={get:()=>{cat();return{team:kho.thu.team,cur:kho.thu.cur,mv:kho.thu.mv,ai:kho.ai}},set:d=>{che=null;team=d.team;cur=d.cur;mv=typeof d.mv==='object'?{...d.mv}:{miles:d.mv||'miles',jin:'jin'};kho.ai=d.ai||null;cat();draw()},doiAi:()=>che?team:kho.ai?.team,
 che:c=>{cat();che=c;let d=kho[c?'ai':'thu'];if(c){const t=(d?.team||[]).filter(k=>c.co.includes(k));d=t.length?{...d,team:t}:{team:[...c.goi],cur:c.goi[0],mv:{miles:'miles',jin:'jin'}};if(!c.co.includes(d.cur))d.cur=d.team[0]}({team,cur,mv}=d);open=false;pop.hidden=true;$('#Vd').classList.toggle('aiM',!!c);$('#hd span').textContent=c?c.ten:'Trận chọn đội';$('#hd .ve').lastChild.textContent=c?'Bản đồ':'Quán rượu';say(c?(c.muon.length?'Ichiharu và Fynn cho mượn ở ải này, qua ải 10 thì có hẳn. ':'')+(c.du?'Trận boss cần đủ 5 người.':'Mang từ 1 đến 5 người.'):'Bấm dấu ba gạch để xem kỹ năng. Kéo từ trái sang phải để đưa vào đội, kéo giữa các ô bên phải để đổi chỗ, kéo về bên trái để bỏ khỏi đội.');draw()}};draw();
 }</script>
-<script src="caidat.js"></script>
+<script src="caidat.js?v=2"></script>
 <script src="sanh.js"></script>
 <script src="ham.js"></script>
 <script src="ai.js?v=2"></script>
