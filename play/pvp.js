@@ -1,8 +1,8 @@
 /* Tháp Spider: đánh rank với bot và chơi với bạn qua mạng. Hai máy cùng chạy một bộ luật với chung hạt ngẫu nhiên, chỉ gửi cho nhau lựa chọn. */
 const Pvp={};{
-const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='3';
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='4';
 const GIAY={tien:+Q.get('tien')||60,lieu:+Q.get('lieu')||45};
-const K={jin:'jin','jin-sg':'jg',seki:'seki',miles:'mi',light:'ml',jonas:'jo',sieg:'sieg',phoenix:'px',norman:'nor',ichiharu:'ich',fynn:'fy',david:'dv'};
+const K={jin:'jin','jin-sg':'jg',seki:'seki',miles:'mi',light:'ml',jonas:'jo',sieg:'sieg',phoenix:'px',norman:'nor',ichiharu:'ich',fynn:'fy',david:'dv','norman-ms':'nm'};
 /* Nước đi đi qua các máy chủ MQTT công cộng, gửi cùng lúc qua cả ba, nên khác mạng vẫn chơi được và hỏng một máy chủ không sao. */
 const may=Q.get('may'),MAY=may?may.split(',').map(x=>'ws://'+x):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const DS=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>(x%36).toString(36)).join(''),TOI=DS(12);
@@ -62,7 +62,7 @@ Pvp.vaoPhong=m=>{const x=(m||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.len
 Pvp.huy=()=>{dongNoi();vePhong()};
 /* về màn chính của tháp, bỏ hết trạng thái phòng hoặc trận cũ */
 function veThap(){dongNoi();clearInterval(hen);dh.hidden=true;bot?.terminate();bot=null;gui=[];nhan=0;trong=hetNoi=dau_=false;toi_=ho=dtTien=dtDung=null;S&&(S.over=S.over||'bo');Tran.stop();Ct.im();$('#cdoi').hidden=true;$('#plech').hidden=true;man('Vp');veRank();vePhong();trangThai();Nhac.choi('quan')}
-Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=3');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
+Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=4');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
 /* hộp hỏi cùng kiểu với bảng Cài đặt */
 const hop=$('#hoi');let cuF;
 function hoi(t,p,nut){cuF=document.activeElement;hop.innerHTML=`<div class="cdk" role="dialog" aria-modal="true" aria-label="${t}"><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="cdn">${nut.map((n,i)=>`<button data-n="${i}" class="${n.chinh?'vang':''}"><span>${n.ten}</span></button>`).join('')}</div></div>`;
@@ -81,7 +81,7 @@ function demGio(s,ten,xong){dungGio();gio=Date.now()+s*1000;const v=()=>{const c
 const cho=t=>{dungGio();dh.hidden=false;dh.classList.remove('gap');dh.innerHTML=`<span>${t}</span>`};
 const ri=n=>Math.floor(Math.random()*n);
 /* hết giờ Tiền duyên: máy chọn thay */
-function chonThay(){Tran.boChon();let g=0;while(S.phase===1&&!S.cho&&g++<80){const us=alive('ta').filter(canPick),u=us[ri(us.length)];if(!u)break;const i=ri(3),s=S.slots[u.id][i],lv=s.lanh?[1,9][ri(2)]:null;S.tgtWait=null;if(pickSlot(u.id,i,lv,null))continue;const w=S.tgtWait;if(!w)continue;const d=w.mode==='dual'?dualT(u):w.mode==='ally'?alive('ta').filter(t=>supR(u,t)):reachSk(u,s.sk);S.tgtWait=null;if(d.length)pickSlot(u.id,i,lv,d[ri(d.length)].id)}Tran.noi('Hết giờ: máy chọn Tiền duyên thay bạn.');Tran.ve()}
+function chonThay(){Tran.boChon();let g=0;while(S.phase===1&&!S.cho&&g++<80){const us=alive('ta').filter(canPick),u=us[ri(us.length)];if(!u)break;const i=ri(3),s=S.slots[u.id][i],lv=s.lanh?[1,9][ri(2)]:null;S.tgtWait=null;if(pickSlot(u.id,i,lv,null,LOAI[ri(3)]))continue;const w=S.tgtWait;if(!w)continue;const d=w.mode==='dual'?dualT(u):w.mode==='ally'?alive('ta').filter(t=>supR(u,t)):reachSk(u,s.sk);S.tgtWait=null;if(d.length)pickSlot(u.id,i,lv,d[ri(d.length)].id,LOAI[ri(3)])}Tran.noi('Hết giờ: máy chọn Tiền duyên thay bạn.');Tran.ve()}
 /* mỗi đầu lượt, sau khi diễn hoạt xong */
 Pvp.batDauLuot=()=>{if(S.over)return;const d=dau();ckT[S.turn]=d.h;send({t:'ck',l:S.turn,h:d.h});soKhop(S.turn);S.dt.xong=!!dtTien;demGio(GIAY.tien,'Tiền duyên',chonThay);Tran.ve()};
 function soKhop(l){if(ckT[l]!=null&&ckH[l]!=null&&ckT[l]!==ckH[l]){$('#plech').hidden=false;$('#plech').textContent=`Hai máy bị lệch nhau từ lượt ${l}. Chụp màn hình và nhật ký trận gửi cho Vinh nhé.`}}

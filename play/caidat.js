@@ -23,7 +23,7 @@ globalThis.Am={nap(){for(const k in DAI)if(k.length<4)lay(k);for(const k of SX)i
  /* giờ thật, vì đồng hồ trận khựng lại ở mỗi cú trúng */
  hen(ms,k,r){const d=this.dot;setTimeout(()=>{if(d===this.dot&&!this.ngung)this.sx(k,r)},ms)},dot:0,ngung:0,
  tai(L){for(const k of L)if(SX.includes(k))layX(k)},
- sx(k,r=1){if(!vol||!SX.includes(k))return;const a=layX(k).cloneNode();a.volume=vol/100*TO_SX;a.playbackRate=r;keuX.add(a);a.onended=a.onerror=()=>keuX.delete(a);a.play()?.catch(()=>{if(!a.dung)keuX.delete(a)})},co:k=>k in DAI,
+ sx(k,r=1){k=({DHC:'CHT',HQP:'CHS',TCA:'VBX'})[k]||k;if(!vol||!SX.includes(k))return;const a=layX(k).cloneNode();a.volume=vol/100*TO_SX;a.playbackRate=r;keuX.add(a);a.onended=a.onerror=()=>keuX.delete(a);a.play()?.catch(()=>{if(!a.dung)keuX.delete(a)})},co:k=>k in DAI,
  phat(k,r=1){if(!(k in DAI)||!vol)return null;this.thoi(260);const a=lay(k).cloneNode(),h={a,k,r,t0:Date.now(),bo:0,
    xong:()=>h.bo||a.ended||a.currentTime*1000>=DAI[k]||(!a.currentTime&&!a.dung&&Date.now()-h.t0>2500)};
   a.volume=vol/100;a.playbackRate=r;keu.add(h);const het=()=>{h.bo=1;keu.delete(h)};a.onended=a.onerror=het;a.play()?.catch(e=>{if(!a.dung)het()});return h},

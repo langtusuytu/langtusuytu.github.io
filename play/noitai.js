@@ -10,6 +10,7 @@ phoenix:[['Hỏa Ngôn','Hết lượt: nếu phe địch có Liều, mỗi đ�
 david:[['Lá Bài Tẩy','Dùng bài đủ 21 Nghiệp: lá kế tiếp thành Joker, có tác dụng của cả ba lá. Hết lượt: hồi 0,2% Máu × Nghiệp lực phe ta, trừ khi Nghiệp báo.',u=>u.dvJ?21:u.dvDem,21]],
 jonas:[['Ly Gián','Mỗi kỹ năng Jonas dùng đặt 1 Thị Phi lên một địch. Địch đánh nhân vật Ngôn của phe ta yếu đi 3% mỗi tầng Thị Phi.']],
 norman:[['Lôi Ảnh','Mỗi lần đặt Lôi Ấn hoặc đánh kẻ có Lôi Ấn: để lại 1 Lôi Ảnh, tối đa 2. Địch đánh Norman: Lôi Ảnh nhận 50% sát thương và mọi khống chế của chiêu đó rồi tan biến. Cuối lượt, mỗi Lôi Ảnh còn lại dùng một chiêu Norman đã dùng trong lượt lên kẻ có Lôi Ấn.']],
+'norman-ms':[['Thấu Thị','Địch ra chiêu Tham: 30% bị chặn và Choáng đến hết lượt sau, Norman hồi 6% Máu. Mỗi lượt 1 lần.']],
 ichiharu:[['Dục Hỏa','Mỗi lần bị đánh +1 tầng. Mỗi tầng: +10% sát thương cho kỹ năng Sân kế tiếp, dùng xong mất hết.',u=>u.dh,5]],
 fynn:[['Bão Đạn','Mỗi lần dùng kỹ năng có 15% (+15% mỗi Quyết) bắn 2 lần.']],
 boss:[['Ăn miếng trả miếng','Mỗi lần bị đánh trong lượt: +10% sát thương, tối đa 5 lần. Mất khi hết lượt.',u=>u.am,5]],

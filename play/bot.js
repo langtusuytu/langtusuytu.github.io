@@ -4,10 +4,10 @@
 const taoMay=(src,moc)=>{const g={Pvp:moc,KETHUA:{}};return new Function('globalThis','KETHUA',src+`
 ;return{tranMoi,vaoKhaiMon,vaoGiaoChien,guiDi,dau,pickSlot,canPick,alive,reachSk,dualT,supR,stopLieu,sumN,goc,lat,rng,heroes,SKS:()=>SK||(SK=skills()),
 dat(s,h){S=s;hat=h|0;LOG=[];EV=[];goiQ=[];burstQ=[];bayDan=null;chung=false},get S(){return S}}`)(g,g.KETHUA)};
-const KIEU=['jin','jg','seki','mi','ml','jo','sieg','px','nor','ich','fy','dv'],BANSAO={jin:'jg',jg:'jin',mi:'ml',ml:'mi'};
+const KIEU=['jin','jg','seki','mi','ml','jo','sieg','px','nor','ich','fy','dv','nm'],BANSAO={jin:'jg',jg:'jin',mi:'ml',ml:'mi',nor:'nm',nm:'nor'};
 const ri=n=>Math.floor(Math.random()*n),lay=a=>a[ri(a.length)];
 const doiNgau=()=>{const k=[...KIEU],t=[];while(t.length<5){const x=k.splice(ri(k.length),1)[0];const i=k.indexOf(BANSAO[x]);if(i>=0)k.splice(i,1);t.push(x)}
- const xa={mi:1,nor:1,ml:1,px:1,jo:1,dv:1,fy:1},truoc={ich:-1,sieg:-1,jin:-1};return t.sort((a,b)=>(xa[a]||truoc[a]||0)-(xa[b]||truoc[b]||0))};
+ const xa={mi:1,nor:1,ml:1,px:1,jo:1,dv:1,fy:1,nm:1},truoc={ich:-1,sieg:-1,jin:-1};return t.sort((a,b)=>(xa[a]||truoc[a]||0)-(xa[b]||truoc[b]||0))};
 /* tầng 1 đến 20: khon = tỉ lệ nước đi có suy nghĩ, C = số cách đem ra thử, R = số lần thử mỗi cách */
 const muc=t=>{const x=Math.max(0,Math.min(1,(t-1)/19));return{khon:.1+.9*x,C:Math.round(3+17*x),R:Math.round(3+13*x)}};
 function taoBot(src,tang,gui){
@@ -16,8 +16,8 @@ function taoBot(src,tang,gui){
  /* mọi cách bấm hợp lệ lúc này */
  const cach=X=>{const o=[],K=X.SKS();for(const u of X.alive('ta').filter(X.canPick))X.S.slots[u.id].forEach((s,i)=>{const sk=K[s.sk],L=s.lanh&&X.S.phase===1?[1,9]:[null];
   let T;if(sk.kind==='dual')T=X.dualT(u);else if(sk.kind==='ally')T=X.alive('ta').filter(t=>X.supR(u,t));else if(['single','multi'].includes(sk.kind)||s.sk==='MLT'&&u.ql>=5)T=X.reachSk(u,s.sk);
-  if(T&&!T.length){if(sk.kind==='single')return;T=null}for(const l of L)for(const t of T||[null])o.push([u.id,i,l,t&&t.id])});return o};
- const bam=(X,c)=>{X.S.tgtWait=null;if(X.pickSlot(...c))return true;const w=X.S.tgtWait;if(!w)return false;X.S.tgtWait=null;return X.pickSlot(c[0],c[1],c[2],null)};
+  if(T&&!T.length){if(sk.kind==='single')return;T=null}for(const l of L)for(const t of T||[null])for(const b of s.sk==='TCA'&&t?['Tham','San','Si']:[null])o.push([u.id,i,l,t&&t.id,b])});return o};
+ const bam=(X,c)=>{X.S.tgtWait=null;if(X.pickSlot(...c))return true;const w=X.S.tgtWait;if(!w)return false;X.S.tgtWait=null;return X.pickSlot(c[0],c[1],c[2],w.tgt||null,lay(['Tham','San','Si']))};
  const ngau=X=>{for(let g=0;g<40&&!X.S.cho;g++){const c=cach(X);if(!c.length){const u=lay(X.alive('ta').filter(X.canPick));if(!u)return false;for(let i=0;i<3;i++)if(X.pickSlot(u.id,i,X.S.slots[u.id][i].lanh?1:null,null))return true;continue}if(bam(X,lay(c)))return true}return false};
  /* đoán lựa chọn của đối thủ; can = Căn hai Tiền duyên đã lộ (nếu có) */
  const doan=can=>{const S=Q.S,K=Q.SKS(),o=[],es=Q.alive('dich');let vong=[],tot=0;const dich=12+ri(6),nT=can?can.length:S.dichMong?1:2;
@@ -25,7 +25,7 @@ function taoBot(src,tang,gui){
    if(can&&tien){const q=[u,...vong].find(x=>x.skills.some(s=>K[s].can===can[o.length]));if(q){u=q;k=u.skills.filter(s=>K[s].can===can[o.length])}vong=vong.filter(x=>x!==u)}
    const id=lay(k),sk=K[id],n=Q.rng(...sk.range);let T=null;
    if(sk.kind==='dual')T=Q.dualT(u);else if(sk.kind==='ally')T=Q.alive('dich').filter(t=>Q.supR(u,t));else if(sk.kind==='single'||sk.kind==='multi')T=Q.reachSk(u,id);
-   const t=T?lay(T):u;tot+=n;o.push({u:Q.lat(u.id),sk:id,n,tien,lanh:false,target:t?Q.lat(t.id):null,tpos:t?t.pos:null,...(sk.kind==='dual'?{mat:t&&t.side===u.side?'ban':'dich'}:{})});
+   const t=T?lay(T):u;tot+=n;o.push({u:Q.lat(u.id),sk:id,n,tien,lanh:false,target:t?Q.lat(t.id):null,tpos:t?t.pos:null,...(id==='TCA'?{loai:lay(['Tham','San','Si'])}:{}),...(sk.kind==='dual'?{mat:t&&t.side===u.side?'ban':'dich'}:{})});
    if(!tien&&tot>=dich||tien&&o.length>=nT&&tot>=dich)break}
   return o};
  const diem=()=>{const S=Q.S;if(S.over==='win')return 9;if(S.over==='lose')return-9;if(S.over==='hoa')return 0;let d=(S.duyenMong?-.18:0)+(S.dichMong?.18:0);
@@ -54,7 +54,7 @@ function taoBot(src,tang,gui){
  return B}
 if(typeof module!=='undefined')module.exports={taoBot,taoMay,doiNgau};
 else{
- let B,ho=null,dt=null,dg=null,hen=0,tre=1;const src=fetch(new URL('pvp-luat.js?v=3',self.location)).then(r=>r.text());
+ let B,ho=null,dt=null,dg=null,hen=0,tre=1;const src=fetch(new URL('pvp-luat.js?v=4',self.location)).then(r=>r.text());
  const gui=m=>postMessage(m),S=()=>B.M.S,cho=(a,b,f)=>{clearTimeout(hen);hen=setTimeout(f,(a+Math.random()*(b-a))*tre)};
  const moLuot=()=>{if(S().over)return;gui({t:'ck',l:S().turn,h:B.M.dau().h});cho(1500,4500,()=>{const p=B.tien();gui({t:'tien',l:S().turn,p});khaiMon()})};
  const khaiMon=()=>{if(!dt||!S().cho||S().phase!==1)return;const p=dt,l=S().turn;dt=null;B.M.vaoKhaiMon(p);if(S().turn!==l||S().over){dg=null;moLuot();return}buocLieu()};
