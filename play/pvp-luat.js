@@ -535,20 +535,18 @@ function kichSat(att,t){if(t.hp>0&&!t.bossSau&&!t.la&&t.hp<t.maxhp*P.ksPct/100){
 const BUFF=[['Tấn công',u=>u.atkB.some(b=>(b.pct>0||b.crit)&&b.turns<900),u=>{u.atkB=u.atkB.filter(b=>!((b.pct>0||b.crit)&&b.turns<900))}],['Phòng thủ',u=>u.defB.some(b=>b.pct>0&&b.turns<900),u=>{u.defB=u.defB.filter(b=>!(b.pct>0&&b.turns<900))}],
  ['Tốc độ',u=>u.dvNhanh>0||!!(u.spdUp&&u.spdUp.turns<900),u=>{u.dvNhanh=0;if(u.spdUp&&u.spdUp.turns<900)u.spdUp=null}],['Giáp ảo',u=>u.shield>0,u=>{u.shield=0;u.shieldT=0;u.hnShield=false}],['Định',u=>u.dinh>0,u=>{u.dinh=0}],['Quyết',u=>u.quyet>0,u=>{u.quyet=0}],['Tụ Lực',u=>u.tlNow>0||u.tlNext>0,u=>{u.tlNow=0;u.tlNext=0}],['Mài Đao',u=>!!u.snUp,u=>{u.snUp=null}],['rễ lành',u=>u.reT>0,u=>{u.reT=0;u.reN=0}]];
 function xoaBuff(t){const o=BUFF.filter(b=>b[1](t));if(!o.length)return'';const b=o[rng(0,o.length-1)];b[2](t);log(`${t.name} bị xóa ${b[0]}.`,'imp');return b[0]}
-/* chuyển mọi debuff của u sang t; t miễn loại nào thì loại đó chỉ tan đi */
-function chuyenDebuff(u,t){const cc=!ccImm(t),dot=!prot(t,'bd'),ten=[],co=(n,k)=>{ten.push(n);return k};
-  if(u.bleed){if(co('Chảy máu',dot)){t.bleed=Math.min(P.bleedMax,t.bleed+u.bleed);t.bleedAtk=Math.max(t.bleedAtk,u.bleedAtk);t.bleedBy=u.id}u.bleed=0;u.bleedAtk=0;u.bleedT=0}
-  if(u.thieu){if(co('Thiêu đốt',dot)){t.thieu=Math.min(P.thieuMax,t.thieu+u.thieu);t.thieuAtk=Math.max(t.thieuAtk,u.thieuAtk);t.thieuT=Math.max(t.thieuT,u.thieuT);t.thieuBy=u.id}u.thieu=0;u.thieuAtk=0;u.thieuT=0}
-  if(u.thiPhi){co('Thị Phi');t.thiPhi=Math.min(5,t.thiPhi+u.thiPhi);u.thiPhi=0}
-  for(const[k,n]of[['tieLiet','Tê Liệt'],['slow','Chậm'],['dvCham','Chậm']])if(u[k]){if(co(n,cc))t[k]=Math.max(t[k],u[k]);u[k]=0}
-  if(u.dvChan){co('Chặn hồi máu');t.dvChan=Math.max(t.dvChan,u.dvChan);u.dvChan=0}
-  if(u.weak){co('Suy yếu');t.weak=u.weak;u.weak=null}
-  for(const[k,n]of[['atkB','giảm Tấn công'],['defB','giảm Phòng thủ']]){const x=u[k].filter(b=>b.pct<0&&b.turns<900);if(x.length){co(n);t[k].push(...x);u[k]=u[k].filter(b=>!x.includes(b))}}
-  if(u.troiT){if(co('Rễ trói',!t.khoa))Object.assign(t,{troiN:u.troiN,troiT:u.troiT,troiAtk:u.troiAtk,troiBy:u.id});u.troiT=0;u.troiN=0}
-  if(u.loiAn){co('Lôi Ấn');t.loiAn=Math.max(t.loiAn,u.loiAn);t.loiAnBy=u.id;u.loiAn=0}
-  if(u.truyNa){co('Truy Nã');t.truyNa=Math.max(t.truyNa,u.truyNa);u.truyNa=0}
-  if(u.bay){co('Chú Ấn');t.bay={...u.bay,by:u.id};u.bay=null}
-  if(ten.length)log(`${u.name} chuyển sang ${t.name}: ${[...new Set(ten)].join(', ')}.`,'imp');return ten.length}
+/* Debuff chuyển được: [tên, đang có?, chuyển sang t (false nếu t miễn: chỉ tan đi)] */
+const ccOK=t=>!ccImm(t),dotOK=t=>!prot(t,'bd'),giam=k=>u=>u[k].some(b=>b.pct<0&&b.turns<900),doiB=k=>(u,t)=>{const x=u[k].filter(b=>b.pct<0&&b.turns<900);t[k].push(...x);u[k]=u[k].filter(b=>!x.includes(b));return true};
+const dem=(k,ok)=>(u,t)=>{const c=!ok||ok(t);if(c)t[k]=Math.max(t[k],u[k]);u[k]=0;return c};
+const DEBUFF=[['Chảy máu',u=>u.bleed>0,(u,t)=>{const c=dotOK(t);if(c){t.bleed=Math.min(P.bleedMax,t.bleed+u.bleed);t.bleedAtk=Math.max(t.bleedAtk,u.bleedAtk);t.bleedBy=u.id}u.bleed=0;u.bleedAtk=0;u.bleedT=0;return c}],
+ ['Thiêu đốt',u=>u.thieu>0,(u,t)=>{const c=dotOK(t);if(c){t.thieu=Math.min(P.thieuMax,t.thieu+u.thieu);t.thieuAtk=Math.max(t.thieuAtk,u.thieuAtk);t.thieuT=Math.max(t.thieuT,u.thieuT);t.thieuBy=u.id}u.thieu=0;u.thieuAtk=0;u.thieuT=0;return c}],
+ ['Thị Phi',u=>u.thiPhi>0,(u,t)=>{t.thiPhi=Math.min(5,t.thiPhi+u.thiPhi);u.thiPhi=0;return true}],
+ ['Tê Liệt',u=>u.tieLiet>0,dem('tieLiet',ccOK)],['Chậm',u=>u.slow>0,dem('slow',ccOK)],['Chậm 50%',u=>u.dvCham>0,dem('dvCham',ccOK)],['Chặn hồi máu',u=>u.dvChan>0,dem('dvChan')],
+ ['Suy yếu',u=>!!u.weak,(u,t)=>{t.weak=u.weak;u.weak=null;return true}],['giảm Tấn công',giam('atkB'),doiB('atkB')],['giảm Phòng thủ',giam('defB'),doiB('defB')],
+ ['Rễ trói',u=>u.troiT>0,(u,t)=>{const c=!t.khoa;if(c)Object.assign(t,{troiN:u.troiN,troiT:u.troiT,troiAtk:u.troiAtk,troiBy:u.id});u.troiT=0;u.troiN=0;return c}],
+ ['Lôi Ấn',u=>u.loiAn>0,(u,t)=>{t.loiAn=Math.max(t.loiAn,u.loiAn);t.loiAnBy=u.id;u.loiAn=0;return true}],['Truy Nã',u=>u.truyNa>0,dem('truyNa')],['Chú Ấn',u=>!!u.bay,(u,t)=>{t.bay={...u.bay,by:u.id};u.bay=null;return true}]];
+/* chuyển 1 loại debuff ngẫu nhiên của u sang t, mang theo cả số tầng */
+function chuyenDebuff(u,t){const o=DEBUFF.filter(d=>d[1](u));if(!o.length)return'';const d=o[rng(0,o.length-1)],c=d[2](u,t);log(c?`${u.name} chuyển ${d[0]} sang ${t.name}.`:`${u.name} gỡ được ${d[0]}, ${t.name} miễn nhiễm.`,'imp');return d[0]}
 /* choáng của Norman: mất các chiêu còn lại trong lượt này và cả lượt sau. Lượt kế đó kẻ địch cảnh giác, Norman không làm choáng được nữa (chống khóa cứng) */
 function choang(t){if(t.hp<=0||t.nmK)return false;if(ccImm(t)){ccMsg(t);return false}t.stun=Math.max(t.stun,2);t.nmK=P.nmKhang;return true}
 const congTay=u=>u.atk*(1+0.05*u.dinh)*(1+u.tlNow+u.atkB.reduce((x,b)=>x+b.pct,0));
@@ -585,7 +583,7 @@ function goiDanh({u,z,t,ten}){
   checkOver()}
 let bayDan=null;/* Bầy đàn đánh sau phản đòn */
 function execAct(a){
-  S.cast=(S.cast||0)+1;S.nham=0;S.sgD=null;S.chan=null;S.nmXoa='';S.nmChuyen=0;S.trung=[];/* ai đánh trúng ai trong lần ra tay này */
+  S.cast=(S.cast||0)+1;S.nham=0;S.sgD=null;S.chan=null;S.nmXoa='';S.nmChuyen='';S.trung=[];/* ai đánh trúng ai trong lần ra tay này */
   const u=U(a.u),sk=SK[a.sk];
   if(u.hp<=0){return}
   if(u.stun){log(`${u.name} bị Choáng, ${sk.name} không ra được.`,'imp');return}

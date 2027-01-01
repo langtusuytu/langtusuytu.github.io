@@ -1,6 +1,6 @@
 /* Tháp Spider: đánh rank với bot và chơi với bạn qua mạng. Hai máy cùng chạy một bộ luật với chung hạt ngẫu nhiên, chỉ gửi cho nhau lựa chọn. */
 const Pvp={};{
-const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='4';
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='5';
 const GIAY={tien:+Q.get('tien')||60,lieu:+Q.get('lieu')||45};
 const K={jin:'jin','jin-sg':'jg',seki:'seki',miles:'mi',light:'ml',jonas:'jo',sieg:'sieg',phoenix:'px',norman:'nor',ichiharu:'ich',fynn:'fy',david:'dv','norman-ms':'nm'};
 /* Nước đi đi qua các máy chủ MQTT công cộng, gửi cùng lúc qua cả ba, nên khác mạng vẫn chơi được và hỏng một máy chủ không sao. */
@@ -62,7 +62,7 @@ Pvp.vaoPhong=m=>{const x=(m||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.len
 Pvp.huy=()=>{dongNoi();vePhong()};
 /* về màn chính của tháp, bỏ hết trạng thái phòng hoặc trận cũ */
 function veThap(){dongNoi();clearInterval(hen);dh.hidden=true;bot?.terminate();bot=null;gui=[];nhan=0;trong=hetNoi=dau_=false;toi_=ho=dtTien=dtDung=null;S&&(S.over=S.over||'bo');Tran.stop();Ct.im();$('#cdoi').hidden=true;$('#plech').hidden=true;man('Vp');veRank();vePhong();trangThai();Nhac.choi('quan')}
-Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=4');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
+Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=5');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
 /* hộp hỏi cùng kiểu với bảng Cài đặt */
 const hop=$('#hoi');let cuF;
 function hoi(t,p,nut){cuF=document.activeElement;hop.innerHTML=`<div class="cdk" role="dialog" aria-modal="true" aria-label="${t}"><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="cdn">${nut.map((n,i)=>`<button data-n="${i}" class="${n.chinh?'vang':''}"><span>${n.ten}</span></button>`).join('')}</div></div>`;

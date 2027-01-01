@@ -54,7 +54,7 @@ function taoBot(src,tang,gui){
  return B}
 if(typeof module!=='undefined')module.exports={taoBot,taoMay,doiNgau};
 else{
- let B,ho=null,dt=null,dg=null,hen=0,tre=1;const src=fetch(new URL('pvp-luat.js?v=4',self.location)).then(r=>r.text());
+ let B,ho=null,dt=null,dg=null,hen=0,tre=1;const src=fetch(new URL('pvp-luat.js?v=5',self.location)).then(r=>r.text());
  const gui=m=>postMessage(m),S=()=>B.M.S,cho=(a,b,f)=>{clearTimeout(hen);hen=setTimeout(f,(a+Math.random()*(b-a))*tre)};
  const moLuot=()=>{if(S().over)return;gui({t:'ck',l:S().turn,h:B.M.dau().h});cho(1500,4500,()=>{const p=B.tien();gui({t:'tien',l:S().turn,p});khaiMon()})};
  const khaiMon=()=>{if(!dt||!S().cho||S().phase!==1)return;const p=dt,l=S().turn;dt=null;B.M.vaoKhaiMon(p);if(S().turn!==l||S().over){dg=null;moLuot();return}buocLieu()};
