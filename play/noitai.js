@@ -4,6 +4,7 @@ jin:[['Bóng Cũ','Mỗi lần phe mình Nghiệp báo: nhận ít hơn 10% sát
 'jin-sg':[['Mộc Thần Mệnh','Cứ 2 lượt trên sân: +1 tầng, tối đa 5. Mỗi tầng +4% Tấn công. Khi lên tầng: Jin và cả đội hồi 2% Máu, nhận Giáp ảo 3% Máu.',u=>u.moc,5]],
 miles:[['Mũi Tên Bạc','Mỗi Mũi Tên Bạc bắn ra: +3% Tấn công suốt trận, tối đa 10 lần. Giữ tối đa 5 mũi.',u=>u.mst,10]],
 light:[['Quang Lôi','Sau mỗi lần dùng kỹ năng lên địch: mỗi tầng Quang Lôi đánh thêm 1 đòn, 17% Tấn công.',u=>u.ql,5]],
+'miles-gk':[['Thập Ác Ma Thần','Mỗi đòn trúng địch: +1 Tích Ác Ấn, hạ địch thì đầy Ấn. Mỗi Ấn +8% Phòng thủ. Cuối lượt đủ 10 Ấn: hóa Bất Diệt Ma Tâm đến hết trận và dịch chuyển tới một chỗ trong đội.',u=>u.an,10]],
 seki:[['Huyết Ấn','Tỉ lệ chí mạng 5%, +8% mỗi tầng Chảy máu trên mục tiêu. Chí mạng: +1 Chảy máu lên mục tiêu và một địch ngẫu nhiên khác.']],
 sieg:[['Bất khuất','Tự đốt máu không làm Sieg xuống dưới 1 máu. Mỗi tầng Định giảm 10% máu phải đốt.']],
 phoenix:[['Hỏa Ngôn','Hết lượt: nếu phe địch có Liều, mỗi địch đang Thiêu đốt nhận thêm 1 tầng.']],

@@ -44,7 +44,7 @@ h1{font-size:clamp(24px,3.6vw,34px);margin-bottom:12px}
 #nav small{display:block;font-weight:400;font-size:13px;color:var(--soft)}#nav button[aria-pressed=true]{background:#4a3017;border-color:var(--gold)}
 @media(max-width:600px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<script src="noitai.js?v=3"></script>
+<script src="noitai.js?v=4"></script>
 <style>/* Gọn phần đầu để thấy trọn màn trận ở cửa sổ thấp (1366×680) */
 @media(min-width:861px){main{max-width:min(1320px,max(860px,calc((100svh - 108px)*1.7778 + 32px)));padding-top:8px;display:flow-root}h1{float:left;font-size:21px;line-height:34px;margin:0 16px 6px 0}#htp{margin:0 0 6px;overflow:hidden}#nav{clear:both;gap:6px;margin-bottom:6px}#nav button{min-height:32px;padding:3px 8px;text-align:center;font-size:15px}#nav small{display:none}}</style>
 <details id="htp" lang="en"><summary>How to play in English <span>30 seconds</span></summary><div><ol>
@@ -382,9 +382,9 @@ h1{font-size:clamp(24px,3.6vw,34px);margin-bottom:12px}
 :where(#ct) .chong>.kn1[inert]>*{opacity:0;transition:opacity .18s .2s}:where(#ct) .chong.len>.kn1:nth-child(1){filter:brightness(.75)}
 :where(#ct) .chong:hover>.kn1[inert]{translate:0 .35em}:where(#ct) .chong:hover>.lat{translate:0 .35em}
 :where(#ct) .lat{position:absolute;z-index:3;left:50%;bottom:-.02em;width:5em;height:1.15em;margin-left:-2.5em;padding:0;border:0;background:none;transition:translate .2s}
-:where(#ct) .chong.dong{z-index:3}:where(#ct) .chong.dong.len>.kn1:nth-child(2),:where(#ct) .chong.dong:not(.len)>.kn1:nth-child(1){animation:troi .55s cubic-bezier(.3,.7,.2,1)}:where(#ct) .chong.dong.len>.kn1:nth-child(1),:where(#ct) .chong.dong:not(.len)>.kn1:nth-child(2){animation:lui .55s cubic-bezier(.3,.7,.2,1)}
+:where(#ct) .chong+.chong{margin-top:.4em}:where(#ct) .chong:has(+.chong),:where(#ct) .chong+.chong{--lo:.75em}:where(#ct) .chong:has(+.chong)>.kn1[inert],:where(#ct) .chong+.chong>.kn1[inert]{transform:translateY(.75em) scaleX(.965)!important}:where(#ct) .chong.dong{z-index:3}:where(#ct) .chong.dong.len>.kn1:nth-child(2),:where(#ct) .chong.dong:not(.len)>.kn1:nth-child(1){animation:troi .55s cubic-bezier(.3,.7,.2,1)}:where(#ct) .chong.dong.len>.kn1:nth-child(1),:where(#ct) .chong.dong:not(.len)>.kn1:nth-child(2){animation:lui .55s cubic-bezier(.3,.7,.2,1)}
 @keyframes troi{0%{z-index:1;transform:translateY(1.15em) scaleX(.965)}45%{z-index:1;transform:translateY(68%) scaleX(1)}46%{z-index:4}100%{z-index:4;transform:none}}@keyframes lui{0%{z-index:2;transform:none}45%{z-index:2;transform:translateY(-9%) scaleX(.99)}46%{z-index:1}100%{z-index:1;transform:translateY(1.15em) scaleX(.965)}}
-:where(#ct) .kn1.ch{background:linear-gradient(90deg,#14573c,#2a2410 60%,#1c120c) padding-box,linear-gradient(100deg,#fff3c8,#6fe0b0 22%,#ffe09a 50%,#c98d47 75%,#ffdf94) border-box;box-shadow:0 0 1.3em #6fe0b055}:where(#ct) .kn1.ch h4>span:first-child{color:transparent;background:var(--kl);-webkit-background-clip:text;background-clip:text}:where(#ct) .kn1.ch>img{filter:drop-shadow(0 0 .5em #6fe0b0)}
+:where(#ct) .kn1.ch{background:linear-gradient(90deg,#14573c,#2a2410 60%,#1c120c) padding-box,linear-gradient(100deg,#fff3c8,#6fe0b0 22%,#ffe09a 50%,#c98d47 75%,#ffdf94) border-box;box-shadow:0 0 1.3em #6fe0b055}:where(#ct) .kn1.ch h4>span:first-child{color:transparent;background:var(--kl);-webkit-background-clip:text;background-clip:text}:where(#ct) .kn1.ch>img{filter:drop-shadow(0 0 .5em #6fe0b0)}:where(#ct) .kn1.san.ch{background:linear-gradient(90deg,#6b1822,#33170f 60%,#1c120c) padding-box,linear-gradient(100deg,#fff3c8,#ff6a7d 22%,#ffe09a 50%,#c98d47 75%,#ffdf94) border-box;box-shadow:0 0 1.3em #ff4a6355}:where(#ct) .kn1.san.ch>img{filter:drop-shadow(0 0 .5em #ff4a63)}:where(#ct) .kn1.si.ch{background:linear-gradient(90deg,#40246e,#2a1a2c 60%,#1c120c) padding-box,linear-gradient(100deg,#fff3c8,#b98cff 22%,#ffe09a 50%,#c98d47 75%,#ffdf94) border-box;box-shadow:0 0 1.3em #a478ff55}:where(#ct) .kn1.si.ch>img{filter:drop-shadow(0 0 .5em #a478ff)}
 :where(#ct) .tn{display:inline;padding:0;border:0;background:none;font-weight:700;color:#ffd07e;border-bottom:.08em dotted #ffd07e}:where(#ct) .tn:hover,:where(#ct) .tn.mo{color:#fff3c8;border-bottom-style:solid}
 #cgi{position:absolute;z-index:6;width:32em;padding:.8em 1.1em .9em;background:linear-gradient(#21171b,#100c0f) padding-box,var(--vk) border-box;border:.13em solid #0000;border-radius:.5em;box-shadow:0 .4em 2em #000}#cgi p{font-size:1.42em}#cgi p b{display:block;font:700 1.25em/1.25 var(--h),serif;color:#ffd98f}
 #cgi.ds{right:2em;top:7.2em;width:46em;max-height:52.500em;display:flex;flex-direction:column;padding:1.2em 1.5em}#cgi.ds h3{font-size:2.4em;width:fit-content;line-height:1.3}#cgi.ds>div{overflow:auto;margin-top:.5em}#cgi.ds p{padding:.5em 0;border-top:.07em solid #5b4630}
@@ -441,7 +441,7 @@ h1{font-size:clamp(24px,3.6vw,34px);margin-bottom:12px}
 #bt>.pop{position:absolute}
 #bgh{position:absolute;width:7.4em;height:7.4em;border-radius:50%;background:#0b0908;box-shadow:0 0 1.5em #ffd36a;transform:translate(-50%,-50%);pointer-events:none;z-index:8}
 #bmsg{min-height:1.5em;margin:10px 0;color:var(--gold);font-weight:600}
-.no2 .spr{filter:drop-shadow(0 0 10px #ff3b2f) drop-shadow(0 0 3px #ff8576)}
+.cho5>div{flex-wrap:nowrap}.box2.cho5 button{width:6.4em;padding:.35em .2em .45em;display:grid;justify-items:center;gap:.15em;line-height:1.2}.cho5 img{width:3.4em;height:3.4em;object-fit:cover;border-radius:.3em}.cho5 button small{font-size:.72em;font-weight:400;color:var(--soft)}.box2.cho5 button.nay{border-color:#ff6a7d;background:#4a1420}.ma .spr{filter:drop-shadow(0 0 9px #ff2f4ecc)}.no2 .spr{filter:drop-shadow(0 0 10px #ff3b2f) drop-shadow(0 0 3px #ff8576)}
 #tb summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}#tb div{display:flex;flex-wrap:wrap;gap:8px}#tb button{min-height:44px;padding:0 16px;background:#17110d;border:1px solid #5b4630;border-radius:8px;color:inherit;font:600 16px Barlow,sans-serif;cursor:pointer}
 #lg summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}#blog{max-height:260px;overflow:auto;background:#17110d;border-radius:8px;padding:8px 14px}#blog p{margin:3px 0;font-size:15px}#blog .ph{color:var(--gold);font-weight:700;margin-top:8px}#blog .imp{color:var(--red)}
 </style>
@@ -460,7 +460,7 @@ h1{font-size:clamp(24px,3.6vw,34px);margin-bottom:12px}
 <p class="dim thu-ng">Luật và số liệu lấy từ bản thử web. Đội hình địch của trận chọn đội là đội mẫu để thử giao diện.</p>
 </section>
 <p id="ptt" aria-live="polite"></p><div id="plech" role="alert" hidden></div><div id="hoi" hidden></div>
-<script src="pvp-luat.js?v=5"></script>
+<script src="pvp-luat.js?v=6"></script>
 <script>{
 const $=s=>document.querySelector(s),N={san:'Sân',tham:'Tham',si:'Si'},FR={san:'san',tham:'tham',si:'si'};
 const SELF='Bản thân',ONE='Một kẻ địch';
@@ -477,22 +477,23 @@ fynn:['Fynn','Hành','san',1100,135,25,15,6,[['Đạn Xuyên Phá','5–9',ONE],
 'jin-sg':['Jin','Tâm','tham',1150,100,35,13,5,[['Mộc Long Trấn Thế','5–9','Địch ngẫu nhiên trong tầm'],['Sinh Mộc Hộ Mệnh','2–5','Một đồng đội'],['Triền Mộc Đoạt Mệnh','4–7',ONE]]],
 light:['Miles','Hành','tham',1000,110,30,15,5,[['Tam Tinh Lôi Phạt','4–8','Địch ngẫu nhiên trong tầm'],['Quang Lôi Gia Hộ','2–5',SELF],['Quang Lôi Hộ Thân','2–5','Một đồng đội']]],
 'norman-ms':['Norman','Ngôn','si',950,115,30,16,5,[['Hồn Quang Phán Quyết','5–9',ONE],['Di Họa Chú','2–5',ONE],['Tam Căn Chú Ấn','3–6',ONE]]],
+'miles-gk':['Miles','Tâm','tham',1000,115,35,13,3,[['Hồng Ngọc Kiếm Vũ','5–9','Địch ngẫu nhiên trong tầm'],['Hồng Ngọc Ma Giáp','2–5',SELF],['Nhất Niệm Trảm','3–6',ONE]]],
 david:['David','Ngôn','tham',950,100,30,16,5,[['Hồng Gai','3–6','Địch hoặc đồng đội'],['Lục Cúc','3–6','Địch hoặc đồng đội'],['Tử Đằng','2–5','Địch hoặc đồng đội']]]};
-const A={jin:'#ff9a4d','jin-sg':'#8fd45a',seki:'#ff6b6b',miles:'#4fd8e8',light:'#ffd24a',jonas:'#c58bff',sieg:'#ffc83d',phoenix:'#ff8a3d',norman:'#6f9bff','norman-ms':'#5fe3bd',ichiharu:'#ffb35c',fynn:'#5fd0f0',david:'#ff5a5a'};
-const V=k=>k==='light'?'Light Legion':k==='jin-sg'?'Sacred Grove':k==='norman-ms'?'Mystic Scholar':'Busy Tavern';
-const VS={miles:[['miles','Busy Tavern'],['light','Light Legion'],['miles-cl','Labyrinth',1]],jin:[['jin','Busy Tavern'],['jin-sg','Sacred Grove'],['jin-cl','Labyrinth',1],['jin-nc','Ninja Clan',1]],seki:[['seki','Busy Tavern'],['seki-cl','Labyrinth',1]],norman:[['norman','Busy Tavern'],['norman-ms','Mystic Scholar'],['norman-cl','Labyrinth',1],['norman-nc','Ninja Clan',1]],sieg:[['sieg','Busy Tavern'],['sieg-cl','Labyrinth',1],['sieg-rb','Red Brothers',1]],ichiharu:[['ichiharu','Busy Tavern'],['ichiharu-nc','Ninja Clan',1]],fynn:[['fynn','Busy Tavern'],['fynn-nc','Ninja Clan',1],['fynn-rb','Red Brothers',1]],jonas:[['jonas','Busy Tavern'],['jonas-rb','Red Brothers',1]],phoenix:[['phoenix','Busy Tavern'],['phoenix-nc','Ninja Clan',1],['phoenix-rb','Red Brothers',1]],david:[['david','Busy Tavern'],['david-rb','Red Brothers',1]]};
+const A={jin:'#ff9a4d','jin-sg':'#8fd45a',seki:'#ff6b6b',miles:'#4fd8e8',light:'#ffd24a','miles-gk':'#ff4a63',jonas:'#c58bff',sieg:'#ffc83d',phoenix:'#ff8a3d',norman:'#6f9bff','norman-ms':'#5fe3bd',ichiharu:'#ffb35c',fynn:'#5fd0f0',david:'#ff5a5a'};
+const V=k=>k==='light'?'Light Legion':k==='miles-gk'?'Gem Knight':k==='jin-sg'?'Sacred Grove':k==='norman-ms'?'Mystic Scholar':'Busy Tavern';
+const VS={miles:[['miles','Busy Tavern'],['light','Light Legion'],['miles-gk','Gem Knight'],['miles-cl','Labyrinth',1]],jin:[['jin','Busy Tavern'],['jin-sg','Sacred Grove'],['jin-cl','Labyrinth',1],['jin-nc','Ninja Clan',1]],seki:[['seki','Busy Tavern'],['seki-cl','Labyrinth',1]],norman:[['norman','Busy Tavern'],['norman-ms','Mystic Scholar'],['norman-cl','Labyrinth',1],['norman-nc','Ninja Clan',1]],sieg:[['sieg','Busy Tavern'],['sieg-cl','Labyrinth',1],['sieg-rb','Red Brothers',1]],ichiharu:[['ichiharu','Busy Tavern'],['ichiharu-nc','Ninja Clan',1]],fynn:[['fynn','Busy Tavern'],['fynn-nc','Ninja Clan',1],['fynn-rb','Red Brothers',1]],jonas:[['jonas','Busy Tavern'],['jonas-rb','Red Brothers',1]],phoenix:[['phoenix','Busy Tavern'],['phoenix-nc','Ninja Clan',1],['phoenix-rb','Red Brothers',1]],david:[['david','Busy Tavern'],['david-rb','Red Brothers',1]]};
 let ten=false;
-const base=k=>k==='light'?'miles':k==='jin-sg'?'jin':k==='norman-ms'?'norman':k,vers=k=>{const v=VS[base(k)]||[[k,'Busy Tavern']];return ten?[...v,...Array.from({length:10-v.length},(_,i)=>[v[i%v.length][0],'Mẫu '+(v.length+i+1),1])]:v};
+const base=k=>k==='light'||k==='miles-gk'?'miles':k==='jin-sg'?'jin':k==='norman-ms'?'norman':k,vers=k=>{const v=VS[base(k)]||[[k,'Busy Tavern']];return ten?[...v,...Array.from({length:10-v.length},(_,i)=>[v[i%v.length][0],'Mẫu '+(v.length+i+1),1])]:v};
 const vline=v=>v[2]?`${v[1]} · Chưa có bộ kỹ năng`:`${v[1]} · Môn ${C[v[0]][1]} · Tầm ${C[v[0]][7]}`;
 globalThis.DH=C;globalThis.DHV={VS,A,N};
 const IDS=Object.keys(C).filter(k=>base(k)===k);
 /* Ghép chiêu: phiên bản này dùng chiêu cùng Căn của phiên bản khác. chon = {phiên bản:[nguồn chiêu Sân, Tham, Si]} */
-{const ID={jin:['jin','NB','VT','NV'],'jin-sg':['jg','SGS','SGT','SGI'],miles:['mi','NT','TL','LT'],light:['ml','MLS','MLT','MLI'],norman:['nor','LZ','KIC','LDI'],'norman-ms':['nm','HQP','DHC','TCA']},QC=['San','Tham','Si'],chuCua={};for(const k in ID)ID[k].slice(1).forEach(x=>chuCua[x]=k);let chon={};
+{const ID={jin:['jin','NB','VT','NV'],'jin-sg':['jg','SGS','SGT','SGI'],miles:['mi','NT','TL','LT'],light:['ml','MLS','MLT','MLI'],'miles-gk':['mg','GKS','GKT','GKI'],norman:['nor','LZ','KIC','LDI'],'norman-ms':['nm','HQP','DHC','TCA']},QC=['San','Tham','Si'],chuCua={};for(const k in ID)ID[k].slice(1).forEach(x=>chuCua[x]=k);let chon={};
 const ap=()=>{for(const k in ID){const m={};(chon[k]||[]).forEach((s,i)=>{if(s&&s!==k)m[QC[i]]=ID[s][i+1]});KETHUA[ID[k][0]]=m}};
 globalThis.Ghep={chu:id=>chuCua[id],nguon:k=>ID[k]?Object.keys(ID).filter(x=>base(x)===base(k)).sort((a,b)=>(b===k)-(a===k)):[k],lay:(k,i)=>chon[k]?.[i]||k,dat:(k,i,s)=>{(chon[k]||(chon[k]=[k,k,k]))[i]=s;ap()},get:()=>chon,set:d=>{chon=d||{};ap()},id:(k,i)=>ID[k]?.[i+1],
 /* Nhiệt, Mũi Tên Bạc, Quang Lôi đi theo chiêu. Chỉ nội tại là không mượn được: ghi rõ phần mất */
 THIEU:{SGS:['Mộc Thần Mệnh','Mộc Long đánh 2 đòn vào địch ngẫu nhiên trong tầm. Mỗi đòn 6% Tấn công × Nghiệp và gây Suy yếu 2 lượt.','Mức đủ duyên −1']},
-CANH:{LZ:'Không có nội tại Lôi Ảnh: vẫn đánh mạnh hơn vào kẻ có Lôi Ấn, nhưng không để lại Lôi Ảnh.',KIC:'Không có nội tại Lôi Ảnh: vẫn đặt Lôi Ấn, nhưng không để lại Lôi Ảnh.',LDI:'Không có nội tại Lôi Ảnh: vẫn đặt Lôi Ấn, nhưng không để lại Lôi Ảnh.',SGS:'Không có nội tại Mộc Thần Mệnh: luôn chỉ đánh 2 đòn.',NT:'Không có nội tại Mũi Tên Bạc: vẫn bắn đủ số mũi, nhưng không tăng Tấn công sau mỗi mũi.',MLS:'Không có nội tại Quang Lôi: vẫn tích tầng, nhưng không đánh thêm đòn.',MLT:'Không có nội tại Quang Lôi: đủ 5 tầng vẫn cường hóa thành Quang Lôi Tiễn, nhưng không đánh thêm đòn.',MLI:'Không có nội tại Quang Lôi: vẫn tích tầng, nhưng không đánh thêm đòn.'}}}
+CANH:{GKS:'Không có nội tại Thập Ác Ma Thần: không tích Ấn và không có bản cường hóa.',GKT:'Không có nội tại Thập Ác Ma Thần: vẫn nhận Giáp ảo, nhưng không có Ấn và không có bản cường hóa.',GKI:'Không có nội tại Thập Ác Ma Thần: vẫn chém trước, nhưng địch không ra chiêu thì không được gì.',LZ:'Không có nội tại Lôi Ảnh: vẫn đánh mạnh hơn vào kẻ có Lôi Ấn, nhưng không để lại Lôi Ảnh.',KIC:'Không có nội tại Lôi Ảnh: vẫn đặt Lôi Ấn, nhưng không để lại Lôi Ảnh.',LDI:'Không có nội tại Lôi Ảnh: vẫn đặt Lôi Ấn, nhưng không để lại Lôi Ảnh.',SGS:'Không có nội tại Mộc Thần Mệnh: luôn chỉ đánh 2 đòn.',NT:'Không có nội tại Mũi Tên Bạc: vẫn bắn đủ số mũi, nhưng không tăng Tấn công sau mỗi mũi.',MLS:'Không có nội tại Quang Lôi: vẫn tích tầng, nhưng không đánh thêm đòn.',MLT:'Không có nội tại Quang Lôi: đủ 5 tầng vẫn cường hóa thành Quang Lôi Tiễn, nhưng không đánh thêm đòn.',MLI:'Không có nội tại Quang Lôi: vẫn tích tầng, nhưng không đánh thêm đòn.'}}}
 const chS=(k,i)=>C[Ghep.lay(k,i)][8][i];
 let team=['jin','seki','miles','jonas','sieg'],cur='miles',drag=null,hot=-1,skip=0,open=false,mv={miles:'miles',jin:'jin',norman:'norman'},che=null;const MV0={...mv};
 /* hai đội tách riêng: đội đấu thử và đội đi ải */
@@ -558,13 +559,13 @@ st.addEventListener('pointerover',over);st.addEventListener('focusin',over);st.a
 globalThis.Doi={get:()=>{cat();return{team:kho.thu.team,cur:kho.thu.cur,mv:kho.thu.mv,ai:kho.ai}},set:d=>{che=null;team=d.team;cur=d.cur;mv=typeof d.mv==='object'?{...MV0,...d.mv}:{...MV0,miles:d.mv||'miles'};kho.ai=d.ai||null;cat();draw()},doiAi:()=>che?team:kho.ai?.team,
 che:c=>{cat();che=c;let d=kho[c?'ai':'thu'];if(c){const t=(d?.team||[]).filter(k=>c.co.includes(k));d=t.length?{...d,team:t}:{team:[...c.goi],cur:c.goi[0],mv:{...MV0}};if(!c.co.includes(d.cur))d.cur=d.team[0]}({team,cur,mv}=d);mv={...MV0,...mv};open=false;pop.hidden=true;$('#Vd').classList.toggle('aiM',!!c);$('#hd span').textContent=c?c.ten:'Trận chọn đội';$('#hd .ve').lastChild.textContent=c?'Bản đồ':'Quán rượu';say(c?(c.muon.length?'Ichiharu và Fynn cho mượn ở ải này, qua ải 10 thì có hẳn. ':'')+(c.du?'Trận boss cần đủ 5 người.':'Mang từ 1 đến 5 người.'):'Bấm dấu ba gạch để xem kỹ năng. Kéo từ trái sang phải để đưa vào đội, kéo giữa các ô bên phải để đổi chỗ, kéo về bên trái để bỏ khỏi đội.');draw()}};draw();
 }</script>
-<script src="caidat.js?v=3"></script>
+<script src="caidat.js?v=4"></script>
 
 
 
-<script src="vfx.js?v=5"></script>
-<script src="pvp-tran.js?v=6"></script>
+<script src="vfx.js?v=6"></script>
+<script src="pvp-tran.js?v=7"></script>
 
-<script src="chitiet.js?v=4"></script>
+<script src="chitiet.js?v=5"></script>
 <script src="mqtt.min.js"></script>
-<script src="pvp.js?v=5"></script></main></body></html>
+<script src="pvp.js?v=6"></script></main></body></html>

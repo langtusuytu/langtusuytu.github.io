@@ -1,15 +1,15 @@
 /* Tháp Spider: đánh rank với bot và chơi với bạn qua mạng. Hai máy cùng chạy một bộ luật với chung hạt ngẫu nhiên, chỉ gửi cho nhau lựa chọn. */
 const Pvp={};{
-const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='5';
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),BAN='6';
 const GIAY={tien:+Q.get('tien')||60,lieu:+Q.get('lieu')||45};
-const K={jin:'jin','jin-sg':'jg',seki:'seki',miles:'mi',light:'ml',jonas:'jo',sieg:'sieg',phoenix:'px',norman:'nor',ichiharu:'ich',fynn:'fy',david:'dv','norman-ms':'nm'};
+const K={jin:'jin','jin-sg':'jg',seki:'seki',miles:'mi',light:'ml',jonas:'jo',sieg:'sieg',phoenix:'px',norman:'nor',ichiharu:'ich',fynn:'fy',david:'dv','norman-ms':'nm','miles-gk':'mg'};
 /* Nước đi đi qua các máy chủ MQTT công cộng, gửi cùng lúc qua cả ba, nên khác mạng vẫn chơi được và hỏng một máy chủ không sao. */
 const may=Q.get('may'),MAY=may?may.split(',').map(x=>'ws://'+x):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const DS=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>(x%36).toString(36)).join(''),TOI=DS(12);
 let ong=[],ban='',nghe=0,coNoi=false,nhip=0,batDauNoi=0,chu=false,ma='',trong=false,hetNoi=false,san=null;
 /* hàng gửi có số thứ tự: nối lại thì gửi bù phần bên kia chưa nhận */
 let gui=[],nhan=0;
-let toi_=null,ho=null,dau_=false,dtTien=null,dtDung=null,dtTienT=0,dtDungT=0,ckT={},ckH={},hen=0,gio=0;
+let toi_=null,ho=null,dau_=false,dtTien=null,dtDung=null,dtMa=null,dtTienT=0,dtDungT=0,ckT={},ckH={},hen=0,gio=0;
 const dh=$('#gio');
 const man=n=>{for(const v of['Vp','Vd','Vt','Vn'])$('#'+v).hidden=v!==n};
 const loi=t=>{$('#ploi').textContent=t||''};
@@ -61,8 +61,8 @@ Pvp.taoPhong=()=>{chu=true;ma=tao5();vePhong('tao');let xong=false;san=()=>{if(x
 Pvp.vaoPhong=m=>{const x=(m||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.length!==5){loi('Mã phòng gồm 5 ký tự.');return}ma=x;chu=false;san=null;vePhong('tim');mo()};
 Pvp.huy=()=>{dongNoi();vePhong()};
 /* về màn chính của tháp, bỏ hết trạng thái phòng hoặc trận cũ */
-function veThap(){dongNoi();clearInterval(hen);dh.hidden=true;bot?.terminate();bot=null;gui=[];nhan=0;trong=hetNoi=dau_=false;toi_=ho=dtTien=dtDung=null;S&&(S.over=S.over||'bo');Tran.stop();Ct.im();$('#cdoi').hidden=true;$('#plech').hidden=true;man('Vp');veRank();vePhong();trangThai();Nhac.choi('quan')}
-Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=5');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
+function veThap(){dongNoi();clearInterval(hen);dh.hidden=true;bot?.terminate();bot=null;gui=[];nhan=0;trong=hetNoi=dau_=false;toi_=ho=dtTien=dtDung=dtMa=null;S&&(S.over=S.over||'bo');Tran.stop();Ct.im();$('#cdoi').hidden=true;$('#plech').hidden=true;man('Vp');veRank();vePhong();trangThai();Nhac.choi('quan')}
+Pvp.danhRank=()=>{chu=true;bot?.terminate();bot=new Worker('bot.js?v=6');bot.onmessage=e=>xuLy(e.data);bot.onerror=()=>{if(bot)hoi('Không tải được bot',"Kiểm tra mạng rồi thử lại.",[{ten:'Về tháp',chinh:1,lam:veThap}])};bot.postMessage({t:'mo',tang:R.t,tre:Q.get('tre')?+Q.get('tre'):1});chonDoi()};
 /* hộp hỏi cùng kiểu với bảng Cài đặt */
 const hop=$('#hoi');let cuF;
 function hoi(t,p,nut){cuF=document.activeElement;hop.innerHTML=`<div class="cdk" role="dialog" aria-modal="true" aria-label="${t}"><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="cdn">${nut.map((n,i)=>`<button data-n="${i}" class="${n.chinh?'vang':''}"><span>${n.ten}</span></button>`).join('')}</div></div>`;
@@ -74,7 +74,7 @@ globalThis.vaoAi=()=>{if(toi_)return;const t=Doi.doiAi().map(k=>K[k]);skills2();
 globalThis.vaoTran=globalThis.vaoAi;
 const skills2=()=>{SK=skills()};
 function vao(){if(!toi_||!ho)return;if(chu){const hat=crypto.getRandomValues(new Uint32Array(1))[0]|0;send({t:'bd',hat});batDau(hat)}}
-function batDau(hat){const h=ho;ho=null;dau_=true;dtTien=dtDung=null;ckT={};ckH={};$('#cdoi').hidden=true;Ct.im();daTinh=false;kq='';man('Vt');Tran.pvp(toi_.doi,h.doi,{chu,hat,chieu:h.chieu});toi_=null;Nhac.vaoTran();trangThai();Pvp.batDauLuot()}
+function batDau(hat){const h=ho;ho=null;dau_=true;dtTien=dtDung=dtMa=null;ckT={};ckH={};$('#cdoi').hidden=true;Ct.im();daTinh=false;kq='';man('Vt');Tran.pvp(toi_.doi,h.doi,{chu,hat,chieu:h.chieu});toi_=null;Nhac.vaoTran();trangThai();Pvp.batDauLuot()}
 /* đồng hồ */
 const dungGio=()=>{clearInterval(hen);hen=0;dh.hidden=true};
 function demGio(s,ten,xong){dungGio();gio=Date.now()+s*1000;const v=()=>{const c=Math.max(0,Math.ceil((gio-Date.now())/1000));dh.innerHTML=`<b>${c}</b><span>${ten}</span>`;dh.classList.toggle('gap',c<=10);if(!c){dungGio();xong()}};dh.hidden=false;v();hen=setInterval(v,250)}
@@ -90,6 +90,10 @@ function khaiMon_(){if(!dau_||S.over||S.phase!==1||!S.cho||!dtTien)return;const 
  S.dt.xong=true;Tran.ve();Tran.noi('Khai Môn: đã lộ Căn của hai Tiền duyên đối thủ. Liều tiếp, hoặc bấm nút kiếm để dừng.');demGio(GIAY.lieu,'Liều',()=>{Tran.boChon();S.tgtWait=null;stopLieu();Tran.ve()});if(dtDung)giao()}
 Pvp.dung=()=>{send({t:'dung',l:S.turn,p:guiDi()});cho('Chờ đối thủ Liều xong');Tran.noi('Đã dừng. Chờ đối thủ.');setTimeout(giao,0)};
 function giao(){if(!dau_||S.over||S.phase!==3||!S.cho||!dtDung)return;const p=dtDung;dtDung=null;dungGio();Tran.noi('Lật Nghiệp.');vaoGiaoChien(p)}
+/* hóa Ma Thần: chọn chỗ dịch chuyển, gửi cho bên kia; bên kia biến hình thì chờ họ chọn */
+Pvp.hoiMa=()=>demGio(20,'Chọn chỗ dịch chuyển',()=>Tran.chonCho(0));
+Pvp.guiMa=p=>{dungGio();send({t:'ma',l:S.turn,p:p||0})};
+Pvp.nhanMa=()=>{if(dtMa==null){if(!hen)cho('Chờ đối thủ dịch chuyển');return null}const p=dtMa;dtMa=null;dungGio();return p};
 /* báo số lần Liều mỗi khi chọn thêm */
 {const p0=pickSlot;pickSlot=function(...a){const l=S.phase===3,r=p0(...a);if(r&&l)send({t:'lieu',l:S.turn,k:S.picks.ta.filter(p=>!p.tien).length});return r}}
 function xuLy(m){switch(m.t){
@@ -99,6 +103,7 @@ function xuLy(m){switch(m.t){
  case'tien':dtTien=m.p;if(S.turn===m.l&&S.phase===1){S.dt.xong=true;Tran.ve();khaiMon_()}break;
  case'lieu':if(S.turn===m.l){S.dt.lieu=m.k;if(!Tran.dangBan())Tran.ve()}break;
  case'dung':dtDung=m.p;if(S.turn===m.l){S.dt.lieu=m.p.filter(p=>!p.tien).length;S.dt.dung=true;if(!Tran.dangBan())Tran.ve();giao()}break;
+ case'ma':dtMa=m.p||0;break;
  case'hang':if(!dau_||S.over)break;S.over='win';S.xin=1;Tran.ket();break;
  case'thoi':hetNoi=true;dungGio();trangThai();if(!dau_||!S.over)hoi('Đối thủ đã rời phòng','',[{ten:'Về tháp',chinh:1,lam:veThap}]);else $('#ptt').textContent='Đối thủ đã rời phòng.';break}}
 Pvp.dauHang=()=>{if(S.over)return;send({t:'hang'});S.over='lose';S.xin=1;Tran.ket()};

@@ -32,6 +32,7 @@ const DEF = {
   chsHp:1000, chsAtk:135, chsDef:25, chsSpd:10, chsRg:4, chtR:'2-5', chsR:'4-7', chrR:'3-6', chtGa:3, chtBurst:0.6, chsC:0.2, chsWeakB:40, chrHp:40, tbxC:0.17, chsRed:20,
   tbHp:620, tbAtk:113, tbDef:20, tbSpd:12, tbRg:3, tbtR:'2-4', tbsR:'3-6', tbBuff:4, tbC:0.27, tbWeak:15, hsAtk:10, hsDef:10,
   norHp:900, norAtk:140, norDef:30, norSpd:18, norRg:3, kicR:'2-5', ldR:'3-6', lzR:'5-9', kicC:0.18, kicSpd:5, ldC:0.22, lzC:0.36, laBonus:30, laBoom:30, ksPct:10, anhDo:50, anhMax:2,
+  gkHp:1000, gkAtk:115, gkDef:35, gkSpd:13, gkRg:3, gksR:'5-9', gktR:'2-5', gkiR:'3-6', gksC:0.11, gksM:0.14, gktGa:3.5, gktHoi:2.5, gkiC:0.28, gkAn:3, gkMax:10, gkPt:8, gkTang:20, gkTam:2,
   nmHp:950, nmAtk:115, nmDef:30, nmSpd:16, nmRg:5, dhcR:'2-5', hqpR:'5-9', tcaR:'3-6', dhcC:0.22, hqpC:0.28, hqpChoang:50, tcaC:0.14, ttPct:30, ttHoi:6, nmKhang:3,
   dvHp:950, dvAtk:100, dvDef:30, dvSpd:16, dvRg:5, dvSR:'3-6', dvIR:'2-5', dvTR:'3-6', dvSC:0.28, dvSH:1, dvSpd2:50, dvIA:4, dvIB:9, dvTC:0.42, dvTH:2.5, dvTB:50, dvMonH:5, dvMoi:1, dvJk:21, dvHoi:0.2, dvCong:1, dvMonNg:1,
   sgvHp:1150, sgvAtk:100, sgvDef:35, sgvSpd:13, sgvRg:5, sgtR:'2-5', sgsR:'5-9', sgiR:'4-7', sgtDef:4, sgtHoi:1, sgsC:0.06, sgsGoc:2, sgWeak:15, sgiTroi:8, sgiHut:0.05, mocT:2, mocMax:5, mocAtk:4, mocHoi:2, mocGa:3,
@@ -132,6 +133,9 @@ function skills(){
     DHC:{id:'DHC',name:'Di Họa Chú',can:'Tham',range:rr(P.dhcR),kind:'single',mon:{thiphiRand:1}},
     HQP:{id:'HQP',name:'Hồn Quang Phán Quyết',can:'San',range:rr(P.hqpR),kind:'single',mon:{thiphiAll:1}},
     TCA:{id:'TCA',name:'Tam Căn Chú Ấn',can:'Si',range:rr(P.tcaR),kind:'single',mon:{thiphi:1}},
+    GKT:{id:'GKT',name:'Hồng Ngọc Ma Giáp',can:'Tham',range:rr(P.gktR),kind:'self',mon:{thr:1}},
+    GKS:{id:'GKS',name:'Hồng Ngọc Kiếm Vũ',can:'San',range:rr(P.gksR),kind:'rand3',mon:{min:-1}},
+    GKI:{id:'GKI',prio:2,name:'Nhất Niệm Trảm',can:'Si',range:rr(P.gkiR),kind:'single',mon:{dinh:1}},
     DVS:{id:'DVS',name:'Hồng Gai',can:'San',range:rr(P.dvSR),kind:'dual',mon:{thrDich:1}},
     DVI:{id:'DVI',name:'Tử Đằng',can:'Si',range:rr(P.dvIR),kind:'dual',mon:{thiphiRand:1}},
     DVT:{id:'DVT',name:'Lục Cúc',can:'Tham',range:rr(P.dvTR),kind:'dual',mon:{hoiYeu:1}},
@@ -157,9 +161,9 @@ let SK;
 /* Kế thừa: mỗi phiên bản được đổi chiêu cùng Căn với phiên bản khác của chính nhân vật đó.
    KETHUA = {kind:{San:id,Tham:id,Si:id}}. Nhiệt, Mũi Tên Bạc, Quang Lôi do chính chiêu tạo ra nên đi theo chiêu; nội tại thì không. */
 globalThis.KETHUA=globalThis.KETHUA||{};
-const NHOM={jin:['NB','VT','NV'],jg:['SGS','SGT','SGI'],mi:['NT','TL','LT'],ml:['MLS','MLT','MLI'],nor:['LZ','KIC','LDI'],nm:['HQP','DHC','TCA']},ANHEM={jin:['jg'],jg:['jin'],mi:['ml'],ml:['mi'],nor:['nm'],nm:['nor']};
+const NHOM={jin:['NB','VT','NV'],jg:['SGS','SGT','SGI'],mi:['NT','TL','LT'],ml:['MLS','MLT','MLI'],nor:['LZ','KIC','LDI'],nm:['HQP','DHC','TCA'],mg:['GKS','GKT','GKI']},ANHEM={jin:['jg'],jg:['jin'],mi:['ml','mg'],ml:['mi','mg'],mg:['mi','ml'],nor:['nm'],nm:['nor']};
 const keThua=u=>{const c=KETHUA[u.kind];if(!c||!NHOM[u.kind])return;u.skills=u.skills.map(id=>{const m=c[SK[id].can];return m&&SK[m]&&SK[m].can===SK[id].can&&ANHEM[u.kind].some(b=>NHOM[b].includes(m))?m:id})};
-function unit(o){return {bay:null,nmT:0,nmK:0,moc:0,mocD:0,reN:0,reT:0,troiN:0,troiT:0,troiAtk:0,troiBy:null,dvDem:0,dvJ:0,dvCham:0,dvNhanh:0,dvChan:0,lv:0,lvC:0,snUp:null,truyNa:0,fyLock:0,fyHitT:0,fyGain:0,taunt:0,tdef:0,dh:0,flatRed:0,hanhMark:0,loiAn:0,loiAnBy:null,loiAnh:0,anhC:0,anhL:null,spdUp:null,age:0,summons:0,am:0,thieu:0,thieuAtk:0,thieuT:0,pxHeal:0,ql:0,shield:0,shieldT:0,no:0,stunNext:0,hitSieg:0,pos:0,rg:1,slow:0,stun:0,bleed:0,bleedAtk:0,thiPhi:0,atkB:[],mui:0,tlNow:0,tlNext:0,tieLiet:0,nhiet:0,dinh:0,quyet:0,bongCu:0,defB:[],weak:null,stance:null,immune:false,...o,hp:o.maxhp}}
+function unit(o){return {rinh:null,an:0,ma:0,maT:0,bay:null,nmT:0,nmK:0,moc:0,mocD:0,reN:0,reT:0,troiN:0,troiT:0,troiAtk:0,troiBy:null,dvDem:0,dvJ:0,dvCham:0,dvNhanh:0,dvChan:0,lv:0,lvC:0,snUp:null,truyNa:0,fyLock:0,fyHitT:0,fyGain:0,taunt:0,tdef:0,dh:0,flatRed:0,hanhMark:0,loiAn:0,loiAnBy:null,loiAnh:0,anhC:0,anhL:null,spdUp:null,age:0,summons:0,am:0,thieu:0,thieuAtk:0,thieuT:0,pxHeal:0,ql:0,shield:0,shieldT:0,no:0,stunNext:0,hitSieg:0,pos:0,rg:1,slow:0,stun:0,bleed:0,bleedAtk:0,thiPhi:0,atkB:[],mui:0,tlNow:0,tlNext:0,tieLiet:0,nhiet:0,dinh:0,quyet:0,bongCu:0,defB:[],weak:null,stance:null,immune:false,...o,hp:o.maxhp}}
 /* Kẻ địch lẻ và các màn 17-20 (ải 6, 7, 8, 10) */
 const DICH={tb:k=>unit({id:'tb'+k,tanBinh:true,name:'Tân Binh '+k,side:'dich',mon:'Tâm',maxhp:P.tbHp,atk:P.tbAtk,def:P.tbDef,spd:P.tbSpd,rg:P.tbRg,skills:['TBT','TBS'],bias:'Si'}),chs:()=>unit({id:'chs',name:'Morris',side:'dich',mon:'Ngôn',maxhp:P.chsHp,atk:P.chsAtk,def:P.chsDef,spd:P.chsSpd,rg:P.chsRg,skills:['CHT','CHS','CHR'],bias:'Si'}),hcs:()=>unit({id:'hcs',name:'Hexley',side:'dich',mon:'Ngôn',maxhp:P.hcsHp,atk:P.hcsAtk,def:P.hcsDef,spd:P.hcsSpd,rg:P.hcsRg,skills:['HCT','HCK','HCB'],bias:'San'}),cn:()=>unit({id:'cn',name:'Gang Yi',side:'dich',mon:'Tâm',maxhp:P.cnHp,atk:P.cnAtk,def:P.cnDef,spd:P.cnSpd,rg:P.cnRg,skills:['CNT','CNS','CNI'],bias:'Si'}),sn:()=>unit({id:'sn',name:'Shizuka',side:'dich',mon:'Hành',maxhp:P.snHp,atk:P.snAtk,def:P.snDef,spd:P.snSpd,rg:P.snRg,skills:['SNT','SNS','SNI'],bias:'Si'})};
 const DICHAI={17:()=>[DICH.tb(1),DICH.tb(2),DICH.chs()],18:()=>[DICH.tb(1),DICH.tb(2),DICH.tb(3),DICH.hcs()],19:()=>[DICH.cn(),DICH.sn(),DICH.hcs()],20:()=>[DICH.cn(),DICH.tb(1),DICH.tb(2),DICH.chs()],21:()=>[DICH.rb('m'),DICH.rb('w'),DICH.hcs(),DICH.hf()]};
@@ -175,11 +179,12 @@ function heroes(team,keep,side){const H={
     ich:()=>unit({id:'ich',name:'Ichiharu',side:'ta',mon:'Hành',maxhp:P.ichHp,atk:P.ichAtk,def:P.ichDef,spd:P.ichSpd,rg:P.ichRg,skills:['ICT','ICS','ICK'],bias:'Tham'}),
     nor:()=>unit({id:'nor',name:'Norman',side:'ta',mon:'Hành',maxhp:P.norHp,atk:P.norAtk,def:P.norDef,spd:P.norSpd,rg:P.norRg,skills:['KIC','LZ','LDI'],bias:'Si'}),
     nm:()=>unit({id:'nm',name:'Norman',side:'ta',mon:'Ngôn',maxhp:P.nmHp,atk:P.nmAtk,def:P.nmDef,spd:P.nmSpd,rg:P.nmRg,skills:['DHC','HQP','TCA'],bias:'Si'}),
+    mg:()=>unit({id:'mg',name:'Miles',side:'ta',mon:'Tâm',maxhp:P.gkHp,atk:P.gkAtk,def:P.gkDef,spd:P.gkSpd,rg:P.gkRg,skills:['GKT','GKS','GKI'],bias:'Tham'}),
     dv:()=>unit({id:'dv',name:'David',side:'ta',mon:'Ngôn',maxhp:P.dvHp,atk:P.dvAtk,def:P.dvDef,spd:P.dvSpd,rg:P.dvRg,skills:['DVT','DVS','DVI'],bias:'Tham'}),
     jo:()=>unit({id:'jo',name:'Jonas',side:'ta',mon:'Ngôn',maxhp:P.joHp,atk:P.joAtk,def:P.joDef,spd:P.joSpd,rg:P.joRg,skills:['JT','JS','JC'],bias:'Si'}),
     px:()=>unit({id:'px',name:'Phoenix',side:'ta',mon:'Ngôn',maxhp:P.pxHp,atk:P.pxAtk,def:P.pxDef,spd:P.pxSpd,rg:P.pxRg,skills:['PHN','NH','PHG'],bias:'San'}),
     seki:()=>unit({id:'seki',name:'Seki',side:'ta',mon:'Ngôn',maxhp:P.skHp,atk:P.skAtk,def:P.skDef,spd:P.skSpd,rg:P.skRg,skills:['HV','HTA','HS'],bias:'Si'})};
-  const order=keep?team:['jin','ich','sieg','nor','fy','seki','px','jo','dv','nm','jg','mi','ml'].filter(k=>team.includes(k));
+  const order=keep?team:['jin','ich','sieg','nor','fy','seki','px','jo','dv','nm','jg','mi','ml','mg'].filter(k=>team.includes(k));
   return order.map((k,i)=>{const u=H[k]();u.pos=i+1;u.kind=k;if(side!=='dich')keThua(u);if(side==='dich'){u.side='dich';u.id='x'+k;u.foeHero=true}return u})}
 /* o = {chu, hat, chieu:{kind:[mã chiêu]}} ; chieu là bộ chiêu của đối thủ (kể cả chiêu kế thừa) */
 function tranMoi(team,eteam,o){
@@ -249,7 +254,7 @@ const tLim=()=>(S.stage===6||S.stage===10||S.stage===11||S.stage===12||S.stage==
 const inR=(a,t)=>a.pos+t.pos-1<=a.rg;
 const foesOf=u=>alive(u.side==='ta'?'dich':'ta');
 const reach=u=>foesOf(u).filter(t=>inR(u,t));
-const reachSk=(u,sid)=>sid==='LZ'?foesOf(u).filter(t=>inR(u,t)||t.loiAn>0):reach(u);
+const reachSk=(u,sid)=>sid==='GKS'&&u.ma?foesOf(u):sid==='LZ'?foesOf(u).filter(t=>inR(u,t)||t.loiAn>0):reach(u);
 const tgtOk=t=>{const w=S.tgtWait;return !!w&&(inR(U(w.uid),t)||(S.slots[w.uid][w.i].sk==='LZ'&&t.loiAn>0))};
 const banT=u=>alive(u.side).filter(t=>t!==u&&supR(u,t)),dualT=u=>[...reach(u),...banT(u)];
 const alive=side=>S.units.filter(u=>u.hp>0&&!u.absent&&(!side||u.side===side));
@@ -447,7 +452,7 @@ const spdOf=u=>u.spd*(u.dvCham?1-P.dvSpd2/100:1)*(u.dvNhanh?1+P.dvSpd2/100:1)*(u
 const chaosOf=a=>{const r=S.res;if(!r||r.song)return false;if(!r[a.side].bust)return false;const q=Math.min(3,U(a.u).quyet);if(q&&RN()<q*P.qMiss/100){return false}return true};
 function randUnits(k){const pool=[...alive()],out=[];while(pool.length&&out.length<k){const w=pool.map(u=>1+P.tpW*u.thiPhi+(u.taunt===S.turn?P.tauntW:0)),tot=w.reduce((a,b)=>a+b,0);let r=RN()*tot,i=0;while(r>=w[i]&&i<w.length-1){r-=w[i];i++}out.push(pool.splice(i,1)[0])}return out}
 const nhatGan=u=>!!u.minion&&S.units.some(b=>b.boss&&b.side===u.side&&b.hp<=0);
-const defOf=u=>u.def*(1+u.defB.reduce((a,b)=>a+b.pct,0)+0.05*u.dinh+P.tdefPct/100*(u.tdef||0))*(nhatGan(u)?1-P.ngDef/100:1);
+const defOf=u=>u.def*(1+P.gkPt/100*(u.an||0)+u.defB.reduce((a,b)=>a+b.pct,0)+0.05*u.dinh+P.tdefPct/100*(u.tdef||0))*(nhatGan(u)?1-P.ngDef/100:1);
 function burn(u,n){const cost=Math.floor(u.maxhp*P.burnPct/100*n*(1-P.batKhuat/100*Math.min(5,u.dinh)));const v=Math.min(cost,u.hp-1);if(v>0){u.hp-=v}
   u.no=Math.min(P.noMax,u.no+1)}
 const buaUp=c=>{const b=S.units.find(x=>x.id===c);return !!(b&&!b.absent&&b.hp>0)};
@@ -500,6 +505,7 @@ function hit(att,tgt,coef,label,opt={}){
   if(att.la&&att.side!==tgt.side&&!att.dau.includes(tgt.id))att.dau.push(tgt.id);
   if(tgt.la===1&&att.side!==tgt.side&&!opt.phan&&tgt.kC!==S.cast){tgt.kC=S.cast;tgt.ki=Math.min(P.laKiMax,tgt.ki+1)}
   if(tgt.kind==='sieg'&&att.side!==tgt.side)att.hitSieg=S.turn;
+  if(att.kind==='mg'&&att.side!==tgt.side&&att.hp>0)themAn(att,tgt.hp<=0?P.gkMax:1);
   if(tgt.kind==='ich'&&att!==tgt&&tgt.hp>0){if(tgt.dh<5)tgt.dh++;if(tgt.taunt===S.turn&&tgt.tdef<5){tgt.tdef++}}
   if(tgt.boss&&att.side!==tgt.side&&tgt.hp>0&&tgt.am<P.amMax){tgt.am++}
   log(`${att.name} → ${tgt.name}: −${v}${label?' ('+label+')':''}.${tgt.hp<=0?' '+tgt.name+' gục!':''}`);
@@ -558,6 +564,23 @@ function chanChieu(u,sk,a){S.chan=null;
   if(sk.can==='Tham')for(const m of foesOf(u)){if(m.kind!=='nm'||m.stun||m.nmT===S.turn||u.nmK||ccImm(u)||RN()>=P.ttPct/100)continue;
     m.nmT=S.turn;choang(u);S.chan={kieu:'nt',by:m.id,t:u.id};log(`Thấu Thị: ${m.name} chặn ${sk.name} của ${u.name}.`,'imp');heal(m,m.maxhp*P.ttHoi/100,'Thấu Thị');return true}
   return false}
+/* Miles Gem Knight. Ấn chỉ tích ở nội tại của chính anh, nên phiên bản khác mượn chiêu thì không có Ấn. */
+const MA_TEN={GKT:'Bất Hoại Ma Giáp',GKS:'Thập Ác Kiếm Trận',GKI:'Ma Niệm Tuyệt Trảm'};
+function themAn(u,k){if(u.kind!=='mg'||u.ma||u.hp<=0)return;u.an=Math.min(P.gkMax,u.an+k)}
+/* Nhất Niệm Trảm: kẻ bị rình vừa định ra chiêu thì bị chém trước, kể cả chiêu ưu tiên. Trả về true nếu hắn gục */
+function chemTruoc(u){const g=u.rinh,m=U(g.by);u.rinh=null;if(!m||m.hp<=0||m.stun)return false;
+  S.chem={by:m.id,t:u.id,ma:g.ma};hit(m,u,P.gkiC*g.n,g.ma?MA_TEN.GKI:'Nhất Niệm Trảm',{trueDmg:!!g.ma,phan:1});flushBurst();return u.hp<=0}
+/* cuối lượt: kẻ bị rình mà không ra chiêu. Bùa không bao giờ tự ra chiêu nên không cho Ấn */
+function rinhHut(){for(const t of S.units){const g=t.rinh;if(!g)continue;t.rinh=null;const m=U(g.by);if(!m||m.hp<=0||t.hp<=0||t.side===m.side)continue;
+    if(g.ma){if(!ccImm(t))t.dvCham=Math.max(t.dvCham,1);t.weak={pct:P.nvWeak/100,turns:1};log(`${t.name} không ra chiêu: −50% Tốc độ và Suy yếu ở lượt sau.`,'imp')}
+    else if(!t.bua&&m.kind==='mg'&&!m.ma){themAn(m,P.gkAn);log(`${t.name} không ra chiêu: ${m.name} +${P.gkAn} Tích Ác Ấn.`,'imp')}}}
+/* đủ Ấn thì hóa Bất Diệt Ma Tâm đến hết trận. Trả về danh sách người vừa biến hình */
+function hoaMa(){const o=[];for(const u of alive())if(u.kind==='mg'&&!u.ma&&u.an>=P.gkMax){u.ma=1;u.maT=S.turn;u.rg+=P.gkTam;u.atkB.push({pct:P.gkTang/100,turns:999,src:'MA'});o.push(u.id);log(`${u.name} hóa Bất Diệt Ma Tâm!`,'imp')}return o}
+/* dịch chuyển ngay lúc biến hình: đổi chỗ với đồng đội ở vị trí p */
+function dichCho(id,p){const u=U(id),o=u&&alive(u.side).find(x=>x.pos===p);if(!o||o===u)return false;o.pos=u.pos;u.pos=p;log(`${u.name} dịch chuyển tới vị trí ${p}, đổi chỗ với ${o.name}.`);return true}
+/* hỏi người chơi thì dừng trước lượt mới, chọn xong gọi tiepLuot(); còn lại (tính thử) đi tiếp luôn */
+let dungMa=false;const choMa=b=>{dungMa=b};
+function tiepLuot(){S.hoaMa=[];if(!S.over){S.turn++;startTurn()}}
 function counter(att,tgt){
   if(tgt.red==='m'&&att.side!==tgt.side){
     if(tgt.hp<=0||att.hp<=0)return;
@@ -583,19 +606,20 @@ function goiDanh({u,z,t,ten}){
   checkOver()}
 let bayDan=null;/* Bầy đàn đánh sau phản đòn */
 function execAct(a){
-  S.cast=(S.cast||0)+1;S.nham=0;S.sgD=null;S.chan=null;S.nmXoa='';S.nmChuyen='';S.trung=[];/* ai đánh trúng ai trong lần ra tay này */
+  S.cast=(S.cast||0)+1;S.nham=0;S.sgD=null;S.chan=null;S.chem=null;S.nmXoa='';S.nmChuyen='';S.trung=[];/* ai đánh trúng ai trong lần ra tay này */
   const u=U(a.u),sk=SK[a.sk];
   if(u.hp<=0){return}
   if(u.stun){log(`${u.name} bị Choáng, ${sk.name} không ra được.`,'imp');return}
   if(u.tieLiet&&sk.kind!=='self'&&RN()<P.tePct/100){return}
+  if(u.rinh&&chemTruoc(u)){S.nguoi=null;checkOver();return}
   if(chanChieu(u,sk,a)){if(S.chan)S.chan.chan=1;S.nguoi=null;checkOver();return}
-  u.actedT=S.turn;S.nguoi=u.id;S.dung=a.jk?'Joker':sk.name;
+  u.actedT=S.turn;S.nguoi=u.id;S.dung=a.jk?'Joker':u.ma&&MA_TEN[sk.id]||sk.name;
   const chaos=chaosOf(a); let tg;S.nham=chaos?1:0;
   if(chaos){tg=sk.kind==='all'?randUnits(3):sk.kind==='aoe'?randUnits(2):sk.kind==='rand3'?randUnits(3):randUnits(1)}
   else{const rch=reachSk(u,sk.id);tg=a.kl?pickPos(rch,a):sk.kind==='far'?foesOf(u).sort((x,y)=>y.pos-x.pos).slice(0,1):sk.kind==='all'?foesOf(u):sk.kind==='aoe'?rch:sk.kind==='rand3'?(()=>{const pool=[...rch],o=[];while(pool.length&&o.length<3)o.push(pool.splice(rng(0,pool.length-1),1)[0]);return o})():a.mat==='ban'?pickPos(banT(u),a):sk.kind==='ally'?pickPos(alive(u.side).filter(t=>supR(u,t)),a):sk.kind==='self'?[u]:pickPos(rch,a);
     if((sk.kind==='single'||a.mat==='dich')&&rch.some(t=>t.taunt===S.turn)){const w=rch.map(t=>1+(t.taunt===S.turn?P.tauntW:0)),tot=w.reduce((x,y)=>x+y,0);let r=RN()*tot,i=0;while(r>=w[i]&&i<w.length-1){r-=w[i];i++}if(tg[0]!==rch[i]){tg=[rch[i]];log(`${u.name} bị khiêu khích, chuyển sang đánh ${rch[i].name}.`)}}
     if(sk.kind!=='self'&&sk.kind!=='ally'&&!tg.length){return}
-    log(`${u.name} dùng ${a.jk?'Joker':sk.name} (${a.n} Nghiệp).`)}
+    log(`${u.name} dùng ${a.jk?'Joker':u.ma&&MA_TEN[sk.id]||sk.name} (${a.n} Nghiệp).`)}
   if(!tg.length)return;
   if(u.side==='ta'||tg.some(t=>t.che))tg=tg.map(t=>doiMuc(u,t));
   const self=tg.length===1&&tg[0]===u;
@@ -680,6 +704,11 @@ function execAct(a){
   else if(sk.id==='KIC'){u.spdUp={pct:P.kicSpd/100*a.n,turns:2};tg.forEach(t=>{if(t===u)return;const m=t.loiAn>0;hit(u,t,P.kicC*a.n,'Kích Lôi');datAn(u,t,m)})}
   else if(sk.id==='LDI'){tg.forEach(t=>{const m=t.loiAn>0;hit(u,t,P.ldC*a.n,'Lôi Điểu');datAn(u,t,m)})}
   else if(sk.id==='LZ'){tg.forEach(t=>{const m=t.loiAn>0;hit(u,t,P.lzC*a.n*(m?1+P.laBonus/100:1),m?'Lôi Diệt, Lôi Ấn':'Lôi Diệt');if(m&&t.side!==u.side)taoAnh(u);kichSat(u,t)})}
+  else if(sk.id==='GKS'){
+    if(u.ma){if(!chaos)tg=foesOf(u);tg.forEach(t=>hit(u,t,P.gksM*a.n,MA_TEN.GKS))}
+    else{const k=rng(2,5),o=[];for(let i=0;i<k;i++){const p=chaos?alive():reach(u);if(!p.length)break;const t=p[rng(0,p.length-1)];hit(u,t,P.gksC*a.n,`kiếm khí ${i+1}/${k}`);if(!o.includes(t))o.push(t)}if(o.length)tg=o}}
+  else if(sk.id==='GKT'){tg.forEach(t=>{t.shield+=Math.floor(t.maxhp*P.gktGa/100*a.n);t.shieldT=2;if(t!==u)return;if(u.ma)heal(u,u.maxhp*P.gktHoi/100*a.n,MA_TEN.GKT);else themAn(u,P.gkAn)})}
+  else if(sk.id==='GKI'){tg.forEach(t=>{S.sgD=t.id;t.rinh={by:u.id,n:a.n,ma:u.ma?1:0};log(`${u.name} rình ${t.name}.`)})}
   else if(sk.id==='DHC'){tg.forEach(t=>{hit(u,t,P.dhcC*a.n,'Di Họa Chú');if(t.hp<=0||t===u)return;S.nmXoa=xoaBuff(t);S.nmChuyen=chuyenDebuff(u,t)})}
   else if(sk.id==='HQP'){const k=P.hqpChoang/100,ch=foesOf(u).filter(x=>x.stun>0);tg.forEach(t=>hit(u,t,P.hqpC*a.n*(t.stun>0?1+k:1),t.stun>0?'Hồn Quang, đang Choáng':'Hồn Quang'));ch.forEach(t=>{if(!tg.includes(t)&&t.hp>0){hit(u,t,P.hqpC*a.n*k,'Hồn Quang lan');tg.push(t)}})}
   else if(sk.id==='TCA'){tg.forEach(t=>{S.sgD=t.id;t.bay={loai:a.loai||LOAI[rng(0,2)],n:a.n,turns:2,by:u.id};log(`${u.name} đặt Chú Ấn ${CAN[t.bay.loai]} lên ${t.name}.`)})}
@@ -730,6 +759,7 @@ function endTurn(){
   for(const sd of HAI){const d=S.units.find(x=>x.kind==='dv'&&x.side===sd&&x.hp>0),t=sumN(sd);if(d&&P.dvHoi&&t&&!S.res?.[sd]?.bust)heal(d,d.maxhp*P.dvHoi/100*t,'Lá Bài Tẩy')}/* David: het luot hoi theo Nghiep luc phe ta */
   const pxs=alive().filter(x=>x.kind==='px');
   for(const px of pxs){const os=px.side==='ta'?'dich':'ta';const lieu=S.picks[os].filter(p=>!p.tien).length;const add=Math.min(P.hnMax,lieu);if(add>0)alive(os).filter(t=>t.thieu>0).forEach(t=>{addThieu(px,t,add,false);log(`Hỏa Ngôn: phe địch Liều ${lieu} lần → ${t.name} +${add} Thiêu đốt.`)})}
+  rinhHut();
   flushBurst();
   let burnDealt=0;const burnBy={};
   alive().filter(u=>u.thieu>0&&!prot(u,'bd')).forEach(u=>{const v=Math.min(u.hp,Math.max(1,Math.floor((u.la===2?1-P.laDot/100:1)*P.thieuPct/100*u.thieuAtk*u.thieu*(1+P.tpDot/100*u.thiPhi))));{const d0=(u.shield||0)+u.hp;const ab=Math.min(u.shield||0,v);u.shield-=ab;u.hp=Math.max(0,u.hp-(v-ab));ghiDot(u.thieuBy,u,d0-u.shield-u.hp)}burnDealt+=v;burnBy[u.side]=(burnBy[u.side]||0)+v;if(u.hp<=0)S.deathT=S.turn;log(`${u.name} mất ${v} máu vì Thiêu đốt (${u.thieu} tầng${u.thiPhi?`, Thị Phi +${P.tpDot*u.thiPhi}%`:''}).${u.hp<=0?' '+u.name+' gục!':''}`);ev('hit',{tgt:u.id,v,label:'Thiêu đốt',dead:u.hp<=0});u.thieuT--;if(u.thieuT<=0){log(`Thiêu đốt trên ${u.name} tắt (mất ${u.thieu} tầng).`);ev('fx',{tgt:u.id,t:'Tắt lửa',c:'#c9b79c'});u.thieu=0;u.thieuAtk=0;u.thieuT=0}});
@@ -748,6 +778,7 @@ function endTurn(){
   for(const sd of HAI){const al=alive(sd).sort((a,b)=>a.pos-b.pos);let moved=false;al.forEach((x,i)=>{if(x.pos!==i+1){x.pos=i+1;moved=true}});if(moved){log(`Phe ${sd==='ta'?'ta':'địch'} dồn vị trí lên.`)}}
   ev('calm'); checkOver();
   if(!S.over&&S.turn>=tLim()){S.over='hoa';log(`Hòa: hết ${tLim()} lượt.`,'imp')}
-  if(!S.over){S.turn++;startTurn();}
+  S.hoaMa=S.over?[]:hoaMa();if(dungMa&&S.hoaMa.length)return;
+  tiepLuot();
 }
 
